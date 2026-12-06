@@ -497,20 +497,29 @@ body:has(.cine-hero) footer { font-size: 14px; padding: 40px 2rem; }
 body:has(.cine-hero) footer .footer p,
 body:has(.cine-hero) footer .footer li { font-size: 14px; }
 
-/* social icons: white circle chips (like the prototype), pushed to the right */
+/* social icons (ul.footer-social, built by footer.js): pushed to the right,
+   white like the footer links, gold on hover */
 body:has(.cine-hero) footer .default-content-wrapper { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 body:has(.cine-hero) footer .default-content-wrapper > ul { margin: 0; flex: 1 1 auto; }
-body:has(.cine-hero) footer .default-content-wrapper > p { margin: 0; flex: 0 0 auto; }
 
-body:has(.cine-hero) footer .footer a.button {
-  width: 40px; height: 40px; padding: 0; border-radius: 999px; background: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
+body:has(.cine-hero) footer .default-content-wrapper > ul.footer-social {
+  flex: 0 0 auto; display: flex; gap: 8px; margin-left: auto; padding: 0;
 }
-body:has(.cine-hero) footer .footer a.button:hover { background: #eed366; }
+body:has(.cine-hero) footer .footer-social li { padding: 0; }
 
-/* icons keep their natural brand sage (#728e7f); no filter */
-body:has(.cine-hero) footer span.icon { display: inline-flex; }
-body:has(.cine-hero) footer span.icon img { filter: none; width: 26px; height: 26px; opacity: 1; }
+body:has(.cine-hero) footer .footer-social a {
+  display: inline-flex; padding: 4px; color: #fff; transition: color 0.2s ease;
+}
+
+body:has(.cine-hero) footer .footer-social a:hover,
+body:has(.cine-hero) footer .footer-social a:focus-visible { color: #eed366; }
+
+/* the icon svg is used as a mask over the link color, so it follows white / gold */
+body:has(.cine-hero) footer .footer-social span.icon {
+  display: inline-block; width: 28px; height: 28px; background-color: currentcolor;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+body:has(.cine-hero) footer .footer-social span.icon img { width: 28px; height: 28px; opacity: 0; }
 
 /* phone links: the site's phone glyph in the link's own color (replaces the 📞 emoji) */
 main a[href^="tel:"] { display: inline-flex; align-items: center; gap: 0.5em; }
